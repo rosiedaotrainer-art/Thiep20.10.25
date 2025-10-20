@@ -1,0 +1,481 @@
+<!DOCTYPE html><html lang="vi"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Chúc Mừng 20/10 - Sang Trọng</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Dancing+Script:wght@400;600;700&family=Great+Vibes&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, 
+                #fdf2f8 0%, 
+                #f3e8ff 25%, 
+                #fce7f3 50%, 
+                #e0e7ff 75%, 
+                #f0f9ff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Background Elements */
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .bg-element:nth-child(1) {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #f472b6, #c084fc);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .bg-element:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #a855f7, #ec4899);
+            top: 70%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        
+        .bg-element:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #06b6d4, #8b5cf6);
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            33% { transform: translateY(-20px) rotate(120deg) scale(1.1); }
+            66% { transform: translateY(10px) rotate(240deg) scale(0.9); }
+        }
+        
+        .card {
+            width: 700px;
+            height: 500px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.95) 0%, 
+                rgba(253, 242, 248, 0.9) 50%, 
+                rgba(243, 232, 255, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+            animation: cardAppear 2s ease-out;
+        }
+        
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotateY(30deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateY(0deg);
+            }
+        }
+        
+        /* Decorative Rose */
+        .rose {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            top: 20px;
+            left: 30px;
+        }
+        
+        .rose-center {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #f472b6 0%, #ec4899 70%, #be185d 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px rgba(244, 114, 182, 0.6);
+        }
+        
+        .rose-petal {
+            position: absolute;
+            border-radius: 50% 0 50% 0;
+            background: linear-gradient(45deg, #fce7f3 0%, #f9a8d4 50%, #f472b6 100%);
+            transform-origin: bottom right;
+        }
+        
+        .rose-petal:nth-child(1) {
+            width: 40px;
+            height: 40px;
+            top: 10px;
+            left: 40px;
+            transform: rotate(0deg);
+            animation: petalDance 4s ease-in-out infinite;
+        }
+        
+        .rose-petal:nth-child(2) {
+            width: 45px;
+            height: 45px;
+            top: 25px;
+            left: 70px;
+            transform: rotate(45deg);
+            animation: petalDance 4s ease-in-out infinite 0.5s;
+        }
+        
+        .rose-petal:nth-child(3) {
+            width: 42px;
+            height: 42px;
+            top: 55px;
+            left: 75px;
+            transform: rotate(90deg);
+            animation: petalDance 4s ease-in-out infinite 1s;
+        }
+        
+        .rose-petal:nth-child(4) {
+            width: 38px;
+            height: 38px;
+            top: 75px;
+            left: 55px;
+            transform: rotate(135deg);
+            animation: petalDance 4s ease-in-out infinite 1.5s;
+        }
+        
+        .rose-petal:nth-child(5) {
+            width: 41px;
+            height: 41px;
+            top: 80px;
+            left: 25px;
+            transform: rotate(180deg);
+            animation: petalDance 4s ease-in-out infinite 2s;
+        }
+        
+        .rose-petal:nth-child(6) {
+            width: 39px;
+            height: 39px;
+            top: 65px;
+            left: 5px;
+            transform: rotate(225deg);
+            animation: petalDance 4s ease-in-out infinite 2.5s;
+        }
+        
+        .rose-petal:nth-child(7) {
+            width: 43px;
+            height: 43px;
+            top: 35px;
+            left: 5px;
+            transform: rotate(270deg);
+            animation: petalDance 4s ease-in-out infinite 3s;
+        }
+        
+        .rose-petal:nth-child(8) {
+            width: 40px;
+            height: 40px;
+            top: 15px;
+            left: 20px;
+            transform: rotate(315deg);
+            animation: petalDance 4s ease-in-out infinite 3.5s;
+        }
+        
+        @keyframes petalDance {
+            0%, 100% { transform: rotate(var(--rotation, 0deg)) scale(1); }
+            50% { transform: rotate(calc(var(--rotation, 0deg) + 10deg)) scale(1.05); }
+        }
+        
+        /* Butterfly */
+        .butterfly {
+            position: absolute;
+            width: 60px;
+            height: 40px;
+            top: 50px;
+            right: 80px;
+            animation: butterflyFly 6s ease-in-out infinite;
+        }
+        
+        .butterfly-wing {
+            position: absolute;
+            border-radius: 50% 0 50% 50%;
+            background: linear-gradient(45deg, #c084fc 0%, #8b5cf6 50%, #7c3aed 100%);
+            box-shadow: 0 0 15px rgba(192, 132, 252, 0.5);
+        }
+        
+        .butterfly-wing.left {
+            width: 25px;
+            height: 20px;
+            top: 0;
+            left: 5px;
+            transform-origin: bottom right;
+            animation: wingFlap 0.5s ease-in-out infinite;
+        }
+        
+        .butterfly-wing.right {
+            width: 25px;
+            height: 20px;
+            top: 0;
+            right: 5px;
+            transform: scaleX(-1);
+            transform-origin: bottom left;
+            animation: wingFlap 0.5s ease-in-out infinite 0.25s;
+        }
+        
+        .butterfly-body {
+            position: absolute;
+            width: 3px;
+            height: 30px;
+            background: linear-gradient(to bottom, #4c1d95, #7c3aed);
+            left: 50%;
+            top: 5px;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        @keyframes wingFlap {
+            0%, 100% { transform: rotateX(0deg); }
+            50% { transform: rotateX(15deg); }
+        }
+        
+        @keyframes butterflyFly {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-20px, -10px) rotate(-5deg); }
+            50% { transform: translate(10px, -20px) rotate(5deg); }
+            75% { transform: translate(-10px, -5px) rotate(-3deg); }
+        }
+        
+        /* Date */
+        .date {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #be185d;
+            background: linear-gradient(45deg, #be185d, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Title */
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 48px;
+            font-weight: 400;
+            text-align: center;
+            background: linear-gradient(135deg, #be185d 0%, #8b5cf6 50%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 120px 40px 40px 40px;
+            line-height: 1.2;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(190, 24, 93, 0.3)); }
+            50% { filter: drop-shadow(0 0 15px rgba(139, 92, 246, 0.5)); }
+        }
+        
+        /* Content */
+        .content {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 400;
+            text-align: center;
+            color: #831843;
+            line-height: 1.6;
+            margin: 0 60px 30px 60px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content p {
+            margin-bottom: 15px;
+            animation: contentFade 2s ease-in-out;
+            animation-fill-mode: both;
+        }
+        
+        .content p:nth-child(1) { animation-delay: 1s; }
+        .content p:nth-child(2) { animation-delay: 1.5s; }
+        
+        @keyframes contentFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Sender */
+        .sender {
+            position: absolute;
+            bottom: 40px;
+            right: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px;
+            font-weight: 600;
+            color: #8b5cf6;
+            font-style: italic;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            animation: senderAppear 2s ease-out 2s both;
+        }
+        
+        @keyframes senderAppear {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Decorative Elements */
+        .sparkle-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #fbbf24, #f59e0b);
+            border-radius: 50%;
+            animation: sparkleAnimation 3s linear infinite;
+        }
+        
+        .sparkle:nth-child(1) { top: 15%; left: 25%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 25%; right: 20%; animation-delay: 0.5s; }
+        .sparkle:nth-child(3) { bottom: 30%; left: 15%; animation-delay: 1s; }
+        .sparkle:nth-child(4) { bottom: 20%; right: 30%; animation-delay: 1.5s; }
+        .sparkle:nth-child(5) { top: 60%; left: 45%; animation-delay: 2s; }
+        .sparkle:nth-child(6) { top: 40%; right: 45%; animation-delay: 2.5s; }
+        
+        @keyframes sparkleAnimation {
+            0%, 100% { 
+                opacity: 0; 
+                transform: scale(0) rotate(0deg); 
+                box-shadow: 0 0 0 rgba(251, 191, 36, 0);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.5) rotate(180deg); 
+                box-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
+            }
+        }
+        
+        /* Watermark pattern */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(190, 24, 93, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(6, 182, 212, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card {
+                width: 90vw;
+                height: 70vh;
+                margin: 10px;
+            }
+            
+            .title {
+                font-size: 36px;
+                margin: 100px 20px 30px 20px;
+            }
+            
+            .content {
+                font-size: 18px;
+                margin: 0 30px 20px 30px;
+            }
+            
+            .rose {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .butterfly {
+                width: 40px;
+                height: 30px;
+            }
+        }
+    </style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script></head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-element"></div>
+    <div class="bg-element"></div>
+    <div class="bg-element"></div>
+    
+    <div class="card">
+        <!-- Date -->
+        <div class="date">20/10/2025</div>
+        
+        <!-- Decorative Rose -->
+        <div class="rose">
+            <div class="rose-petal" style="--rotation: 0deg;"></div>
+            <div class="rose-petal" style="--rotation: 45deg;"></div>
+            <div class="rose-petal" style="--rotation: 90deg;"></div>
+            <div class="rose-petal" style="--rotation: 135deg;"></div>
+            <div class="rose-petal" style="--rotation: 180deg;"></div>
+            <div class="rose-petal" style="--rotation: 225deg;"></div>
+            <div class="rose-petal" style="--rotation: 270deg;"></div>
+            <div class="rose-petal" style="--rotation: 315deg;"></div>
+            <div class="rose-center"></div>
+        </div>
+        
+        <!-- Butterfly -->
+        <div class="butterfly">
+            <div class="butterfly-wing left"></div>
+            <div class="butterfly-wing right"></div>
+            <div class="butterfly-body"></div>
+        </div>
+        
+        <!-- Sparkles -->
+        <div class="sparkle-container">
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+        </div>
+        
+        <!-- Content -->
+        <h1 class="title">Chúc Mừng Ngày<br>Phụ Nữ Việt Nam</h1>
+        
+        <div class="content">
+            <p>Gửi bạn - quý cô xinh đẹp, tài năng,</p>
+            <p>Chúc bạn luôn rạng rỡ, xinh đẹp<br>và ngập tràn hạnh phúc!</p>
+        </div>
+        
+        <div class="sender">Gửi từ Rosie</div>
+    </div>
+
+
+</body></html>
